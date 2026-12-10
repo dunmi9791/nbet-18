@@ -126,6 +126,13 @@ class LeavePortal(CustomerPortal):
     # ------------------------------------------------------------------
     # Portal home counter
     # ------------------------------------------------------------------
+    def _prepare_portal_layout_values(self):
+        """Flag users linked to an employee so the portal home shows the
+        Time Off panel and hides the Invoices / Orders tiles for them."""
+        values = super()._prepare_portal_layout_values()
+        values['nbet_leave_employee'] = bool(self._get_employee())
+        return values
+
     def _prepare_home_portal_values(self, counters):
         values = super()._prepare_home_portal_values(counters)
         if 'leave_count' in counters:

@@ -2,18 +2,44 @@
 <odoo>
 
     <!-- ============================================================ -->
-    <!-- Portal home: "Time Off" entry with request counter           -->
+    <!-- Portal home: Time Off panel at the top for staff, and hide   -->
+    <!-- the Invoices / Orders tiles for users linked to an employee  -->
     <!-- ============================================================ -->
     <template id="portal_my_home_leave" name="Portal My Home: Time Off"
-              inherit_id="portal.portal_my_home" priority="40">
-        <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
-            <t t-call="portal.portal_docs_entry">
-                <t t-set="icon" t-value="'/nbet_hr_leave_portal/static/src/img/leave.svg'"/>
-                <t t-set="title">Time Off</t>
-                <t t-set="text">Request leave and track your requests</t>
-                <t t-set="url" t-value="'/my/leaves'"/>
-                <t t-set="placeholder_count" t-value="'leave_count'"/>
+              inherit_id="portal.portal_my_home" priority="90">
+        <!-- Runs after account/purchase/sale (lower priority), so these
+             t-set override theirs and switch the client/vendor categories
+             off for staff. -->
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-if="nbet_leave_employee">
+                <t t-set="portal_client_category_enable" t-value="False"/>
+                <t t-set="portal_vendor_category_enable" t-value="False"/>
             </t>
+        </xpath>
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <div t-if="nbet_leave_employee" class="o_nbet_leave_home card border-0 shadow-sm mt-3">
+                <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center gap-3">
+                    <img src="/nbet_hr_leave_portal/static/src/img/leave.svg" alt=""
+                         width="64" height="64" class="flex-shrink-0"/>
+                    <div class="flex-grow-1">
+                        <h4 class="mb-1">Time Off</h4>
+                        <p class="text-muted mb-0">
+                            Request leave, follow your requests and check your remaining days.
+                        </p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="/my/leave/new" class="btn btn-primary btn-lg">
+                            <i class="fa fa-plus me-1"/> Request Time Off
+                        </a>
+                        <a href="/my/leaves" class="btn btn-outline-primary btn-lg">
+                            <i class="fa fa-list me-1"/> My Requests
+                        </a>
+                        <a href="/my/leaves/allocations" class="btn btn-outline-secondary btn-lg">
+                            <i class="fa fa-pie-chart me-1"/> Remaining Days
+                        </a>
+                    </div>
+                </div>
+            </div>
         </xpath>
     </template>
 
@@ -264,8 +290,7 @@
 
                         <div class="mb-3">
                             <label class="form-label" for="name">Description (optional)</label>
-                            <textarea name="name" id="name" class="form-control" rows="3"
-                                      t-esc="form.get('name')"/>
+                            <textarea name="name" id="name" class="form-control" rows="3"><t t-esc="form.get('name') or ''"/></textarea>
                         </div>
 
                         <button type="submit" class="btn btn-primary">

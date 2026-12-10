@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'NBET HR Leave Portal',
-    'version': '18.0.1.1.0',
+    'version': '18.0.1.2.0',
     'category': 'Human Resources/Time Off',
     'summary': 'Let employees request and track their time off from the portal',
     'description': """
